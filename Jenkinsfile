@@ -10,18 +10,15 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                script {
-                    docker.build("add-app")
-                }
+                bat 'docker build -t add-app .'
             }
         }
 
         stage('Run Container') {
             steps {
-                script {
-                    docker.run("add-app")
-                }
+                bat 'docker run --rm add-app'
             }
         }
     }
 }
+
